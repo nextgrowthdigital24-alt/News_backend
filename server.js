@@ -42,7 +42,7 @@ const PORT = process.env.PORT || 3000;
 
 // Site configuration
 const SITE_URL = process.env.SITE_URL || 'https://korsimnaturals.com';
-const SITE_NAME = 'Daily News Views hogya ';
+const SITE_NAME = 'Daily News Views';
 
 console.log('--- SYSTEM STACK ---');
 console.log(`Node Version: ${process.version}`);
@@ -345,14 +345,7 @@ app.use((req, res, next) => {
     next();
 });
 
-app.use(cors({
-  origin: [
-    "https://korsimnaturals.com",
-    "https://admin.korsimnaturals.com"
-  ],
-  methods: ["GET","POST","PUT","DELETE","OPTIONS"],
-  credentials: true
-}));
+app.use(cors());
 app.use(helmet({
     contentSecurityPolicy: false,
 }));
